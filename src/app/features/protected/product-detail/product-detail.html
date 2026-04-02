@@ -1,1 +1,88 @@
-<p>product-detail works!</p>
+<!-- Loading -->
+<div *ngIf="!product">
+  <p>Loading product...</p>
+</div>
+
+<!-- Product -->
+<div *ngIf="product">
+
+  <h2>{{ product.name }}</h2>
+
+  <img [src]="product.imageUrl || 'https://dummyimage.com/150'" width="200" />
+
+  <p>{{ product.description }}</p>
+
+  <p><b>Brand:</b> {{ product.brand }}</p>
+  <p><b>Category:</b> {{ product.category }}</p>
+  <p><b>Price:</b> ₹{{ product.price }}</p>
+
+  <!-- 🔥 SIMILAR PRODUCTS -->
+  <h3>Compare with similar products</h3>
+
+  <div *ngFor="let p of similarProducts" style="margin:10px 0;">
+
+    <p>{{ p.name }}</p>
+
+    <button (click)="addToCompare(p)">Compare</button>
+
+  </div>
+
+  <!-- 🔥 DEBUG -->
+  <p>Compare Count: {{ compareProducts.length }}</p>
+
+  <!-- 🔥 COMPARISON TABLE -->
+  <div *ngIf="compareProducts.length === 2">
+
+    <h2>Comparison Table</h2>
+
+    <button (click)="clearCompare()">Clear Compare</button>
+
+    <table border="1" style="margin-top:20px; width:100%;">
+
+      <tr>
+        <th>Feature</th>
+        <th>{{ compareProducts[0].name }}</th>
+        <th>{{ compareProducts[1].name }}</th>
+      </tr>
+
+      <tr>
+        <td>Image</td>
+        <td><img [src]="compareProducts[0].imageUrl" width="100"></td>
+        <td><img [src]="compareProducts[1].imageUrl" width="100"></td>
+      </tr>
+
+      <tr>
+        <td>Brand</td>
+        <td>{{ compareProducts[0].brand }}</td>
+        <td>{{ compareProducts[1].brand }}</td>
+      </tr>
+
+      <tr>
+        <td>Category</td>
+        <td>{{ compareProducts[0].category }}</td>
+        <td>{{ compareProducts[1].category }}</td>
+      </tr>
+
+      <tr>
+        <td>Price</td>
+        <td>₹{{ compareProducts[0].price }}</td>
+        <td>₹{{ compareProducts[1].price }}</td>
+      </tr>
+
+      <tr>
+        <td>Stock</td>
+        <td>{{ compareProducts[0].stock }}</td>
+        <td>{{ compareProducts[1].stock }}</td>
+      </tr>
+
+      <tr>
+        <td>Description</td>
+        <td>{{ compareProducts[0].description }}</td>
+        <td>{{ compareProducts[1].description }}</td>
+      </tr>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,1 +1,14 @@
-<p>cart works!</p>
+<h2>Cart</h2>
+
+<div *ngIf="cartItems.length === 0">
+  <p>Your cart is empty</p>
+</div>
+
+<div *ngFor="let item of cartItems; let i = index">
+
+  <h3>{{ item.name }}</h3>
+  <p>₹{{ item.price }}</p>
+
+  <button (click)="remove(i)">Remove</button>
+
+</div>

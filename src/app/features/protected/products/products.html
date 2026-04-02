@@ -1,1 +1,32 @@
-<p>products works!</p>
+<h1>Products</h1>
+
+<!-- Loading -->
+<div *ngIf="loading">
+  <p>Loading products...</p>
+</div>
+
+<!-- Products -->
+<div *ngIf="!loading">
+
+  <div *ngFor="let p of products; trackBy: trackById"
+       style="border:1px solid black; margin:10px; padding:10px;">
+
+    <img [src]="p.imageUrl" width="150" />
+
+   <h3 (click)="goToDetail(p.id)" style="cursor:pointer">
+  {{ p.name }}
+</h3>
+
+    <p><b>Brand:</b> {{ p.brand }}</p>
+    <p><b>Category:</b> {{ p.category }}</p>
+    <p><b>Price:</b> ₹{{ p.price }}</p>
+    <p><b>Stock:</b> {{ p.stock }}</p>
+
+    <p>{{ p.description }}</p>
+
+    <button (click)="addToCart(p)">Add to Cart</button>
+
+    <button (click)="addToWishlist(p)">Wishlist</button>
+  </div>
+
+</div>

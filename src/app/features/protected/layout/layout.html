@@ -1,1 +1,25 @@
-<p>layout works!</p>
+<!-- 🔥 NAVBAR -->
+<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid black;">
+
+  <h3>SmartCart</h3>
+
+  <div style="display:flex; gap:10px;">
+
+    <a routerLink="/dashboard">Dashboard</a>
+    <a routerLink="/products">Products</a>
+    <a routerLink="/cart">Cart</a>
+    <a routerLink="/wishlist">Wishlist</a>
+    <a routerLink="/orders">Orders</a>
+    <a routerLink="/ai-summary">AI Summary</a>
+
+    <!-- ❌ REMOVED COMPARE -->
+
+    <button (click)="logout()">Logout</button>
+
+  </div>
+</div>
+
+<!-- 🔥 PAGE CONTENT -->
+<div style="padding:20px;">
+  <router-outlet></router-outlet>
+</div>

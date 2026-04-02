@@ -1,1 +1,33 @@
-<p>compare works!</p>
+<h2>Compare Products</h2>
+
+<table border="1" *ngIf="products.length === 2">
+
+  <tr>
+    <th>Feature</th>
+    <th>{{ products[0].name }}</th>
+    <th>{{ products[1].name }}</th>
+  </tr>
+
+  <tr>
+    <td>Price</td>
+    <td>{{ products[0].price }}</td>
+    <td>{{ products[1].price }}</td>
+  </tr>
+
+  <tr>
+    <td>Brand</td>
+    <td>{{ products[0].brand }}</td>
+    <td>{{ products[1].brand }}</td>
+  </tr>
+
+  <tr>
+    <td>Category</td>
+    <td>{{ products[0].category }}</td>
+    <td>{{ products[1].category }}</td>
+  </tr>
+
+</table>
+
+<div *ngIf="products.length < 2">
+  <p>Select 2 products to compare</p>
+</div>

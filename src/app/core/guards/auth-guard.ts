@@ -5,7 +5,9 @@ export const authGuard = () => {
   const router = inject(Router);
   const token = localStorage.getItem('token');
 
-  if (token) return true;
+  if (token) {
+    return true;
+  }
 
   router.navigate(['/login']);
   return false;

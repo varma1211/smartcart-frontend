@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { CompareService } from '../../../core/services/compare';
 
 @Component({
-  selector: 'app-compare',
-  imports: [],
-  templateUrl: './compare.html',
-  styleUrl: './compare.css',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './compare.html'
 })
-export class Compare {}
+export class Compare implements OnInit {
+
+  products: any[] = [];
+
+  constructor(private compareService: CompareService) {}
+
+  ngOnInit(): void {
+    this.products = this.compareService.getAll();
+  }
+}

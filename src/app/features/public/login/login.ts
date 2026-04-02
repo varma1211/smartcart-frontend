@@ -23,17 +23,14 @@ export class Login {
     };
 
     this.http.post('http://localhost:8080/api/users/login', data)
-      .subscribe({
-        next: (res: any) => {
-          console.log("Login Success:", res);
+  .subscribe({
+    next: (res: any) => {
+      localStorage.setItem('token', res.token);
 
-          localStorage.setItem('token', res.token);
+      alert("Login successful");
 
-          alert("Login successful");
-
-          // next step later
-          // this.router.navigate(['/dashboard']);
-        },
+      this.router.navigate(['/dashboard']);   // ✅ IMPORTANT
+    },
         error: (err) => {
           console.log(err);
           alert("Login failed");
