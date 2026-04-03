@@ -2,26 +2,28 @@ import { Routes } from '@angular/router';
 import { Layout } from './features/protected/layout/layout';
 import { authGuard } from './core/guards/auth-guard';
 
-// pages
+// protected pages
 import { Dashboard } from './features/protected/dashboard/dashboard';
-import { Products} from './features/protected/products/products';
+import { Products } from './features/protected/products/products';
 import { Cart } from './features/protected/cart/cart';
 import { Wishlist } from './features/protected/wishlist/wishlist';
-import { Orders} from './features/protected/orders/orders';
+import { Orders } from './features/protected/orders/orders';
 import { AiSummary } from './features/protected/ai-summary/ai-summary';
 import { ProductDetail } from './features/protected/product-detail/product-detail';
 
-// public
-import { Login} from './features/public/login/login';
+// public pages
+import { Home } from './features/public/home/home';
+import { Login } from './features/public/login/login';
 import { Register } from './features/public/register/register';
 
 export const routes: Routes = [
 
-  // public
+  // ✅ PUBLIC ROUTES FIRST
+  { path: '', component: Home },          // 🔥 DEFAULT HOME PAGE
   { path: 'login', component: Login },
   { path: 'register', component: Register },
 
-  // 🔥 protected layout
+  // 🔐 PROTECTED ROUTES
   {
     path: '',
     component: Layout,
@@ -37,7 +39,9 @@ export const routes: Routes = [
       { path: 'ai-summary', component: AiSummary },
 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
-
     ]
-  }
+  },
+
+  // fallback
+  { path: '**', redirectTo: '' }
 ];
